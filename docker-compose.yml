@@ -1,0 +1,25 @@
+services:
+  studentos:
+    build: .
+    container_name: studentos
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    environment:
+      STUDENTOS_SECRET_KEY: "fee22e29e7d76476bc24810d32e14288f8b6882c4aef9dc9f2d090beb741d145"
+
+      # One Google Web OAuth client is used for the StudentOS website.
+      # Students never see or configure this value.
+      STUDENTOS_GOOGLE_CLIENT_ID: ""
+
+      # Optional bootstrap settings for the first school.
+      # After that, global/school administrators can manage schools in StudentOS.
+      STUDENTOS_DEFAULT_SCHOOL_NAME: ""
+      STUDENTOS_DEFAULT_SCHOOL_SLUG: ""
+      STUDENTOS_DEFAULT_SCHOOL_DOMAINS: ""
+      STUDENTOS_DEFAULT_SCHOOL_ADMIN_EMAILS: ""
+
+      # Comma-separated Google emails that can manage every school.
+      STUDENTOS_GLOBAL_ADMIN_EMAILS: ""
+    volumes:
+      - ./data:/app/data
